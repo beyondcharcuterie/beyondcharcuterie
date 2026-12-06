@@ -35,17 +35,35 @@
   animation: scrollGallery 45s linear infinite;
 }
 
-/* Pauses scrolling when someone hovers over a photo */
-.scrolling-gallery:hover .gallery-track {
-  animation-play-state: paused;
+.scrolling-gallery {
+  display: block !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  padding: 40px 0 !important;
+  background-color: #ffffff;
 }
 
-.gallery-track img {
-  height: 260px;
-  width: 260px;
-  object-fit: cover;
-  border-radius: 12px;
-  flex-shrink: 0;
+.scrolling-gallery .gallery-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 16px !important;
+  width: max-content !important;
+  animation: scrollGallery 45s linear infinite !important;
+}
+
+.scrolling-gallery:hover .gallery-track {
+  animation-play-state: paused !important;
+}
+
+.scrolling-gallery .gallery-track img {
+  display: block !important;
+  height: 260px !important;
+  width: 260px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+  flex-shrink: 0 !important;
 }
 
 @keyframes scrollGallery {
@@ -57,10 +75,10 @@
   }
 }
 
-/* Slightly smaller squares on mobile phones */
 @media (max-width: 600px) {
-  .gallery-track img {
-    height: 190px;
-    width: 190px;
+  .scrolling-gallery .gallery-track img {
+    height: 190px !important;
+    width: 190px !important;
   }
 }
+
