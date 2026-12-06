@@ -22,3 +22,45 @@
   background-color: #ffffff;
   color: #294b38;
 }
+.scrolling-gallery {
+  width: 100%;
+  overflow: hidden;
+  padding: 40px 0;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: scrollGallery 45s linear infinite;
+}
+
+/* Pauses scrolling when someone hovers over a photo */
+.scrolling-gallery:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery-track img {
+  height: 260px;
+  width: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+@keyframes scrollGallery {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+
+/* Slightly smaller squares on mobile phones */
+@media (max-width: 600px) {
+  .gallery-track img {
+    height: 190px;
+    width: 190px;
+  }
+}
