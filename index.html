@@ -135,4 +135,22 @@
 </main>
 <footer><div class="footer-grid"><div><img src="images/logo.png" alt="Beyond Charcuterie" style="width: 64px !important; height: 64px !important; border-radius: 50% !important; object-fit: cover !important; display: block !important; margin-bottom: 12px !important;">
 <p>Crafted for the table, styled for the moments.</p><small>Serving South Florida — Fort Lauderdale, Davie, Hollywood &amp; surrounding areas</small></div><div><b>NAVIGATE</b><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#events">Events &amp; Experiences</a><a href="#about">About</a><a href="#contact">Contact</a></div><div><b>CONNECT</b><a href="https://www.instagram.com/beyondcharcuteriellc/">◎ @beyondcharcuteriellc</a><a class="footer-button" href="#contact">Inquire About an Event</a></div></div><div class="copyright"><span>© 2026 Beyond Charcuterie. All rights reserved.</span><span>South Florida</span></div></footer>
-</main><script src="script.js"></script></body></html>
+</main><script src="script.js"></script>
+<script>
+  document.querySelectorAll('.price-btn').forEach(button => {
+    button.addEventListener('click', function() {
+      // Find the specific card this button belongs to
+      const card = this.closest('.menu-card');
+      
+      // Update the price at the top of that card
+      const displayPrice = card.querySelector('.display-price');
+      displayPrice.textContent = this.getAttribute('data-price');
+      
+      // Remove 'active' highlight from other buttons in this card, then add to clicked one
+      card.querySelectorAll('.price-btn').forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
