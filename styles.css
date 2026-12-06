@@ -81,4 +81,16 @@
     width: 190px !important;
   }
 }
+.size-key span {
+  background-color: transparent !important;
+  color: #294b38 !important;
+  border: 2px solid #294b38 !important;
+  border-radius: 50px !important;
+  padding: 6px 16px !important;
+  display: inline-block;
+}
+
+.size-key span small {
+  color: #294b38 !important;
+}
 
