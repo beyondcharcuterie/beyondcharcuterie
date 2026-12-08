@@ -201,10 +201,32 @@
     card.querySelectorAll('.price-btn').forEach(btn => btn.classList.remove('active'));
     button.classList.add('active');
   });
-  <div id="gallery-lightbox" class="lightbox-modal" aria-hidden="true">
-  <button type="button" class="lightbox-close" aria-label="Close image">&times;</button>
-  <img id="lightbox-img" src="" alt="Enlarged charcuterie photo">
-</div>
+   // Open full-screen image when clicking any scrolling gallery photo
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.addEventListener('click', function(event) {
+    // Clicked a photo in the scrolling gallery
+    const clickedPhoto = event.target.closest('.scrolling-gallery .gallery-track img');
+    if (clickedPhoto && lightbox && lightboxImg) {
+      lightboxImg.src = clickedPhoto.src;
+      lightboxImg.alt = clickedPhoto.alt || 'Charcuterie board';
+      lightbox.classList.add('open');
+      return;
+    }
+
+    // Clicked the X button or the dark background outside the photo to close
+    if (event.target.closest('.lightbox-close') || event.target === lightbox) {
+      lightbox.classList.remove('open');
+    }
+  });
+
+  // Also close if the user presses the Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && lightbox) {
+      lightbox.classList.remove('open');
+    }
+  });
 </script>
 </body>
 </html>
