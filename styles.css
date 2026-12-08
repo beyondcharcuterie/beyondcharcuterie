@@ -52,8 +52,14 @@
   animation: scrollGallery 45s linear infinite !important;
 }
 
-.scrolling-gallery:hover .gallery-track {
-  animation-play-state: paused !important;
+.scrolling-gallery .gallery-track img {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .scrolling-gallery:hover .gallery-track {
+    animation-play-state: paused !important;
+  }
 }
 
 .scrolling-gallery .gallery-track img {
@@ -92,5 +98,45 @@
 
 .size-key span small {
   color: #294b38 !important;
+}
+/* Lightbox Overlay */
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal.open {
+  display: flex;
+}
+
+.lightbox-modal img {
+  max-width: 92vw;
+  max-height: 86vh;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 26px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 42px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.lightbox-close:hover {
+  opacity: 0.8;
 }
 
